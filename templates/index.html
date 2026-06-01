@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>IMD QC Web UI</title>
+    <style>
+      body { font-family: Arial, Helvetica, sans-serif; margin: 40px; }
+      .card { border: 1px solid #ddd; padding: 20px; border-radius: 8px; max-width: 900px; }
+      label { display:block; margin-top: 10px; }
+      .row { display:flex; gap: 12px; }
+    </style>
+  </head>
+  <body>
+    <h1>IMD QC Report Generator</h1>
+    <div class="card">
+      <form action="/generate" method="post" enctype="multipart/form-data">
+        <h3>AWS uploads (Tamil Nadu + optional Puducherry)</h3>
+        <label>Tamil Nadu AWS CSV: <input type="file" name="tn_aws" accept=".csv"></label>
+        <label>Puducherry AWS CSV (optional): <input type="file" name="pdy_aws" accept=".csv"></label>
+
+        <h3>ARG uploads (Tamil Nadu + optional Puducherry)</h3>
+        <label>Tamil Nadu ARG CSV: <input type="file" name="tn_arg" accept=".csv"></label>
+        <label>Puducherry ARG CSV (optional): <input type="file" name="pdy_arg" accept=".csv"></label>
+
+        <div style="margin-top:20px">
+          <button type="submit">Generate Reports</button>
+        </div>
+      </form>
+      <p style="color:#666; font-size:0.9em">Upload CSVs produced by the IMD portal. Generated Excel reports will be returned by the server.</p>
+    </div>
+  </body>
+</html>
